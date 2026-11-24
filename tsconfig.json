@@ -13,6 +13,11 @@
 		"resolveJsonModule": true,
 		"skipLibCheck": true,
 		"jsx": "preserve",
+		"paths": {
+			"#/*": ["./resources/*"],
+			"@/*": ["./resources/ts/*"],
+			"@css/*": ["./resources/css/*"]
+		},
 		"types": ["vite/client"],
 		"typeRoots": ["./node_modules", "types"]
 	}
