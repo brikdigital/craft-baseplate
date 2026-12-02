@@ -1,5 +1,6 @@
 altTranslationKeyFormat: null
 altTranslationMethod: none
+disk: local
 fieldLayouts:
   45fdabbb-9328-4150-a905-d6f7df14bc9a:
     cardThumbAlignment: end
@@ -60,7 +61,6 @@ fieldLayouts:
         uid: d88d11d8-5d7b-429b-a1a1-7c9741142560
         userCondition: null
     thumbFieldKey: null
-fs: local
 handle: media
 name: Media
 sortOrder: 3

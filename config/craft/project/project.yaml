@@ -1,4 +1,4 @@
-dateModified: 1795772679
+dateModified: 1796204643
 elementSources:
   CraftCms\Cms\Entry\Elements\Entry:
     - defaultSort:
@@ -240,5 +240,5 @@ system:
   edition: solo
   name: Baseplate
   retryDuration: 60
-  schemaVersion: 6.0.0.42
+  schemaVersion: 6.0.0.45
   timeZone: Europe/Amsterdam

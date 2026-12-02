@@ -1,5 +1,6 @@
 altTranslationKeyFormat: null
 altTranslationMethod: none
+disk: local
 fieldLayouts:
   e17e7aa0-5388-41e8-ab4e-f5c831357200:
     cardThumbAlignment: end
@@ -60,7 +61,6 @@ fieldLayouts:
         uid: 8ad123d3-9d13-44f2-8ee8-651a013bd0c3
         userCondition: null
     thumbFieldKey: null
-fs: local
 handle: files
 name: Files
 sortOrder: 2
