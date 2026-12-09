@@ -48,7 +48,7 @@ export default defineConfig(({ command }) => ({
 					favicons({
 						logo: './src/img/favicon/favicon-src.svg',
 						inject: false,
-						outputPath: 'favicons',
+						outputPath: '../favicons',
 					}),
 				]
 			: []),
