@@ -22,8 +22,11 @@ web_extra_exposed_ports:
       http_port: 3001
       https_port: 3000
 web_extra_daemons:
-   - name: "craft-queue"
-     command: "/var/www/html/craft queue/listen"
+   - name: "laravel-scheduler"
+     command: "/var/www/html/artisan schedule:work"
+     directory: /var/www/html
+   - name: "laravel-queue"
+     command: "/var/www/html/artisan queue:work"
      directory: /var/www/html
 
 # Key features of DDEV's config.yaml:
