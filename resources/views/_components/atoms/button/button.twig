@@ -81,20 +81,18 @@
 	{% endif %}
 {% endif %}
 
-{% apply spaceless %}
 <{{ htmlTag }} {{attr(attributes)}}>
-		{% if icon and iconPosition == 'left' %}
-      <span aria-hidden="true">
-        {{ inlineSvg(icon, 'mr-2 size-3 fill-current', { sanitize: true, namespace: true }) }}
-      </span>
-		{% endif %}
+	{% if icon and iconPosition == 'left' %}
+		<span aria-hidden="true">
+			{{ inlineSvg(icon, 'mr-2 size-3 fill-current', { sanitize: true, namespace: true }) }}
+		</span>
+	{% endif %}
 
-		{{ text }}
+	{{ text }}
 
-		{% if icon and iconPosition == 'right' %}
-      <span aria-hidden="true">
-        {{ inlineSvg(icon, 'ml-2 size-3 fill-current', { sanitize: true, namespace: true }) }}
-      </span>
-		{% endif %}
+	{% if icon and iconPosition == 'right' %}
+		<span aria-hidden="true">
+			{{ inlineSvg(icon, 'ml-2 size-3 fill-current', { sanitize: true, namespace: true }) }}
+		</span>
+	{% endif %}
 </{{ htmlTag }}>
-{% endapply %}
