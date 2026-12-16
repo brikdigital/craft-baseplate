@@ -11,6 +11,10 @@ blitz:
   enabled: true
   licenseKey: FEKJVGWWK8G0MZZHEKCNR950
   schemaVersion: 5.17.0
+brikdigital-queue-monitor:
+  edition: standard
+  enabled: true
+  schemaVersion: 1.0.0
 ckeditor:
   edition: standard
   enabled: true
@@ -203,10 +207,6 @@ postmark:
   edition: standard
   enabled: true
   schemaVersion: 2.0.1
-queue-monitor:
-  edition: standard
-  enabled: true
-  schemaVersion: 1.0.0
 related-elements:
   edition: standard
   enabled: true

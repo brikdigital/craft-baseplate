@@ -6,6 +6,7 @@
 	"require": {
 		"aodihis/video-utils": "^3.0.2",
 		"brikdigital/craft-maintenance-lock": "^5.1",
+		"brikdigital/craft-queue-monitor": "^1.1",
 		"brikdigital/craft-statuspaginator": "^5.1.0",
 		"clubstudioltd/craft-inline-svg": "^2.1.1",
 		"craftcms/aws-s3": "^2.3.2",
@@ -38,7 +39,6 @@
 		"verbb/hyper": "^3.3.2",
 		"verbb/knock-knock": "^3.1.0",
 		"verbb/navigation": "^4.3.0",
-		"verbb/queue-monitor": "^2.0.10",
 		"vlucas/phpdotenv": "^5.4.0",
 		"webrgp/craft-ignition-core": "^1.1",
 		"wuhhh/craft-phosphor-icons": "^2.0",

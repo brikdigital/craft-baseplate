@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3dfcd6bdc60a89e066c7b0059c7d2ddc",
+    "content-hash": "e2a77c004a9decd4d41c6151e8c7f56a",
     "packages": [
         {
             "name": "amphp/amp",
@@ -1366,6 +1366,48 @@
             },
             "time": "2026-02-26T11:25:05+00:00",
             "published-time": "2026-02-26T11:25:23+00:00"
+        },
+        {
+            "name": "brikdigital/craft-queue-monitor",
+            "version": "1.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/brikdigital/craft-queue-monitor.git",
+                "reference": "7d2ccf4fb4a52bad8e0d63acca5f1043adb6f19f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/brikdigital/craft-queue-monitor/zipball/7d2ccf4fb4a52bad8e0d63acca5f1043adb6f19f",
+                "reference": "7d2ccf4fb4a52bad8e0d63acca5f1043adb6f19f",
+                "shasum": ""
+            },
+            "require": {
+                "craftcms/cms": "^5.12.0",
+                "php": ">=8.2"
+            },
+            "type": "craft-plugin",
+            "extra": {
+                "name": "Queue Monitor",
+                "class": "brikdigital\\queuemonitor\\QueueMonitor",
+                "handle": "brikdigital-queue-monitor",
+                "developer": "brikdigital",
+                "documentationUrl": ""
+            },
+            "autoload": {
+                "psr-4": {
+                    "brikdigital\\queuemonitor\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "mit"
+            ],
+            "support": {
+                "issues": "https://github.com/brikdigital/craft-queue-monitor/issues",
+                "source": "https://github.com/brikdigital/craft-queue-monitor/tree/1.1.0"
+            },
+            "time": "2026-12-01T14:27:42+00:00",
+            "published-time": "2026-12-01T14:29:01+00:00"
         },
         {
             "name": "brikdigital/craft-statuspaginator",
@@ -15761,60 +15803,6 @@
             },
             "time": "2026-12-02T09:33:38+00:00",
             "published-time": "2026-12-02T09:33:56+00:00"
-        },
-        {
-            "name": "verbb/queue-monitor",
-            "version": "2.0.10",
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/verbb/queue-monitor/zipball/3d58aab87887e07ccf1975c397d5bcd6a09beaec",
-                "reference": "3d58aab87887e07ccf1975c397d5bcd6a09beaec",
-                "shasum": ""
-            },
-            "require": {
-                "craftcms/cms": "^5.0.0",
-                "craftcms/url-validator": "^1.1",
-                "php": "^8.2",
-                "verbb/base": "^3.0.20"
-            },
-            "type": "craft-plugin",
-            "extra": {
-                "name": "Queue Monitor",
-                "handle": "queue-monitor",
-                "changelogUrl": "https://raw.githubusercontent.com/verbb/queue-monitor/craft-5/CHANGELOG.md",
-                "class": "verbb\\queuemonitor\\QueueMonitor"
-            },
-            "autoload": {
-                "psr-4": {
-                    "verbb\\queuemonitor\\": "src/"
-                }
-            },
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Verbb",
-                    "homepage": "https://verbb.io"
-                }
-            ],
-            "description": "A Craft CMS plugin for monitoring queue failures and sending notifications.",
-            "keywords": [
-                "cms",
-                "craft",
-                "craft-plugin",
-                "craftcms",
-                "queue-monitor"
-            ],
-            "support": {
-                "email": "support@verbb.io",
-                "issues": "https://github.com/verbb/queue-monitor/issues?state=open",
-                "source": "https://github.com/verbb/queue-monitor",
-                "docs": "https://github.com/verbb/queue-monitor",
-                "rss": "https://github.com/verbb/queue-monitor/commits/v2.atom"
-            },
-            "time": "2026-10-07T09:05:37+00:00",
-            "published-time": "2026-10-07T09:09:04+00:00"
         },
         {
             "name": "verbb/tiptap",
