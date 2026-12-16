@@ -10,7 +10,7 @@ blitz:
   edition: standard
   enabled: true
   licenseKey: FEKJVGWWK8G0MZZHEKCNR950
-  schemaVersion: 5.16.0
+  schemaVersion: 5.17.0
 ckeditor:
   edition: standard
   enabled: true
@@ -39,7 +39,7 @@ formie:
   edition: standard
   enabled: true
   licenseKey: 435ASQ7ZIWT7QYQXDI5WQTZX
-  schemaVersion: 4.0.116
+  schemaVersion: 4.0.121
   settings:
     ajaxTimeout: 10
     alertEmails: null
@@ -167,7 +167,13 @@ inlinesvg:
 knock-knock:
   edition: standard
   enabled: true
-  schemaVersion: 1.1.3
+  schemaVersion: 1.2.0
+  settings:
+    activityRetention: ''
+    checkInvalidLogins: false
+    invalidLoginWindowDuration: '3600'
+    lockoutDuration: ''
+    maxInvalidLogins: 10
 maintenance-lock:
   edition: standard
   enabled: true
