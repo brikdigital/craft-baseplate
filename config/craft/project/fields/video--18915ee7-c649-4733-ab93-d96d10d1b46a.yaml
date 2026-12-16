@@ -55,6 +55,7 @@ settings:
                       - values
                       -
                         - video
+                        - json
   selectionLabel: 'Add a video'
   showSearchInput: true
   showSiteMenu: true

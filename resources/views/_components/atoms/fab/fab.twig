@@ -1,0 +1,32 @@
+{% set icon = icon|default('list') %}
+{% set label = label|default('') %}
+{% set weight = weight|default('regular') %}
+{% set iconClasses = iconClasses|default('') %}
+{% set url = url|default('') %}
+{% set disabled = disabled|default(false) %}
+{% set fabClasses = fabClasses|default('') %}
+
+{% set htmlTag = htmlTag|default(url|length ? 'a' : 'button') %}
+{% set attributes = {
+	class: ['flex shrink-0 size-56 lg:size-64 items-center justify-center rounded-full bg-secondary text-primary outline-none group-hover:bg-primary group-hover:text-secondary transition ease-in-out duration-200', fabClasses]|filter(c => c)|join(' '),
+} %}
+
+{% if label|length %}
+	{% set attributes = attributes|merge({'aria-label': label}) %}
+{% endif %}
+
+{% if htmlTag == 'a' %}
+	{% set attributes = attributes|merge({href: url}) %}
+{% elseif htmlTag == 'button' %}
+	{% set attributes = attributes|merge({type: 'button'}) %}
+{% endif %}
+
+{% if disabled %}
+	{% set attributes = attributes|merge({'aria-disabled': 'true', tabindex: '-1', class: attributes.class ~ ' cursor-not-allowed opacity-50'}) %}
+{% endif %}
+
+<{{ htmlTag }} {{ attr(attributes) }}>
+	{% block iconContent %}
+		{% include '_components/atoms/icon/icon.twig' with { icon: icon, weight: weight, sizeClasses: 'size-16 lg:size-20', iconClasses: iconClasses } only %}
+	{% endblock %}
+</{{ htmlTag }}>
