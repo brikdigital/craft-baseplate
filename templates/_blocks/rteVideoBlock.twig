@@ -1,6 +1,7 @@
+{% set video = block.video.one() %}
 {% include '_components/molecules/media/media.twig' with {
 	imageOrVideo: 'video',
-	video: block.video.one().url ?? '',
+	video: craft.embeddedAssets.get(video).url ?? video.url ?? '',
 	image: block.image.one(),
 	videoAutoplay: block.videoAutoplay.value ?? 'pause',
 	videoDisplayMode: block.videoDisplayMode.value ?? 'inline',

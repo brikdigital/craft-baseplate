@@ -1,47 +1,51 @@
 {% set posterImage = posterImage|default(null)  %}
 {% set transform = transform|default('aspect-16/9')  %}
 
-{% if posterImage is null and 'youtube' in video %}
-	{% set posterImage = 'https://img.youtube.com/vi/'~video|getYoutubeId~'/hqdefault.jpg' %}
-{% elseif posterImage is null and 'vimeo' in video %}
-	{% set posterImage = 'https://vumbnail.com/'~video|getVimeoId~'_large.jpg' %}
-{% elseif posterImage is null and video ends with '.mp4' %}
-    {% set posterImage = video %}
-{% endif %}
+{% set isYoutube = video matches '/youtu\\.?be/' %}
+{% set isVimeo = video matches '/vimeo\\./' %}
+{% set embedTag = isYoutube ? 'youtube-video' : (isVimeo ? 'vimeo-video' : null) %}
 
 {% set autoPlay = type == 'inlineAutoplay' %}
 {% set posterAlt = posterImage is not string and posterImage ? (posterImage.alt ?? '') : '' %}
 
 {% set wrapperClasses = wrapperClasses|default('') %}
-{% set positionClasses = autoPlay ? 'right-16 bottom-16 md:right-24 md:bottom-24' : 'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform' %}
-{% set buttonClasses = positionClasses ~ ' absolute z-10 size-56 lg:size-64 place-items-center rounded-full bg-secondary text-primary outline-none cursor-pointer group-hover:bg-primary group-hover:text-secondary transition ease-in-out duration-200' %}
-{% set iconSizeClasses = 'size-16 lg:size-20' %}
-{% set iconClasses = '-mr-px' %}
+{% set positionClasses = type in ['inline', 'inlineAutoplay'] ? 'right-16 bottom-16 md:right-24 md:bottom-24' : 'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform' %}
+{% set buttonClasses = positionClasses ~ ' absolute z-10 cursor-pointer' %}
 
 {% if type == 'inline' or type == 'inlineAutoplay' %}
-  {# A poster is only used when it is a real image, not when it falls back to the video file itself #}
-  {% set posterUrl = posterImage is string ? (posterImage == video ? '' : posterImage) : (posterImage ? posterImage.url : '') %}
-  <video-player class="relative block group {{wrapperClasses}}" {% if posterUrl %}poster="{{ posterUrl }}"{% endif %}>
-    <media-container class="relative block size-full">
-      <video class="size-full object-cover" src="{{ video }}" {{ autoPlay ? 'data-autoplay muted loop preload="metadata"' : 'preload="metadata"' }} playsinline></video>
+  {% set posterUrl = posterImage is string ? posterImage : (posterImage ? posterImage.url : '') %}
+  {# An embed (YouTube, Vimeo) has no intrinsic size and sits in a size container, so the player needs its own ratio #}
+  {% set embedRatio = embedTag ? ('aspect-' not in wrapperClasses ? 'aspect-video ' : '') ~ 'w-full' : '' %}
+  <video-player class="relative block group {{ embedRatio }} {{wrapperClasses}}" {% if posterUrl %}poster="{{ posterUrl }}"{% endif %}>
+    <media-container class="relative block size-full {{ embedTag ? 'overflow-hidden [container-type:size]' }}">
+      {% if embedTag %}
+        {% set embedSrc = isYoutube ? video|replace({ 'youtube.com': 'youtube-nocookie.com', 'youtu.be/': 'www.youtube-nocookie.com/embed/' }) : video %}
+        <{{ embedTag }} class="absolute top-1/2 left-1/2 block h-[max(100cqh,56.25cqw)] w-[max(100cqw,177.78cqh)] -translate-1/2" {{ autoPlay ? 'data-src' : 'src' }}="{{ embedSrc }}" {{ autoPlay ? 'autoplay data-autoplay muted loop' }} playsinline></{{ embedTag }}>
+      {% else %}
+        <video class="size-full object-cover" src="{{ video }}" {{ autoPlay ? 'data-autoplay muted loop preload="metadata"' : 'preload="metadata"' }} playsinline></video>
+      {% endif %}
       {% if posterUrl %}<media-poster class="absolute inset-0 hidden data-visible:block"><img class="size-full object-cover" alt="{{ posterAlt }}"></media-poster>{% endif %}
 
-      <media-play-button class="group {{ buttonClasses }} grid">
-        <span class="hidden place-items-center group-data-ended:grid group-data-paused:grid">
-          {% include '_components/atoms/icon/icon.twig' with { icon: 'play', weight: 'fill', sizeClasses: iconSizeClasses, iconClasses: iconClasses } only %}
-        </span>
-        <span class="grid place-items-center group-data-ended:hidden group-data-paused:hidden">
-          {% include '_components/atoms/icon/icon.twig' with { icon: 'pause', weight: 'fill', sizeClasses: iconSizeClasses, iconClasses: iconClasses } only %}
-        </span>
-      </media-play-button>
+      {% embed '_components/atoms/fab/fab.twig' with {
+        htmlTag: 'media-play-button',
+        label: 'Video afspelen'|t,
+        fabClasses: buttonClasses ~ ' group',
+      } only %}
+        {% block iconContent %}
+          <span class="hidden group-data-ended:flex group-data-paused:flex">
+            {% include '_components/atoms/icon/icon.twig' with { icon: 'play', weight: 'fill', sizeClasses: 'size-16 lg:size-20', iconClasses: '-mr-px' } only %}
+          </span>
+          <span class="flex group-data-ended:hidden group-data-paused:hidden">
+            {% include '_components/atoms/icon/icon.twig' with { icon: 'pause', weight: 'fill', sizeClasses: 'size-16 lg:size-20', iconClasses: '-mr-px' } only %}
+          </span>
+        {% endblock %}
+      {% endembed %}
     </media-container>
   </video-player>
 {% else %}
-  {% set popupPoster = posterImage is string ? (posterImage == video ? '' : posterImage) : (posterImage ? posterImage.url : '') %}
+  {% set popupPoster = posterImage is string ? posterImage : (posterImage ? posterImage.url : '') %}
   <a href="{{video}}" {% if popupPoster %}data-poster="{{ popupPoster }}"{% endif %} data-lightbox data-autoplay="{{ type == 'autoplayPopUp' ? 'true' : 'false' }}" class="relative z-0 block group {{wrapperClasses}}" aria-label="{{ 'Video afspelen'|t }}">
-    <button class="grid {{buttonClasses}}">
-        {% include '_components/atoms/icon/icon.twig' with { icon: 'play', weight: 'fill', sizeClasses: iconSizeClasses, iconClasses: iconClasses } only %}
-    </button>
+    {% include '_components/atoms/fab/fab.twig' with { htmlTag: 'span', icon: 'play', weight: 'fill', iconClasses: '-mr-px', fabClasses: buttonClasses } only %}
 
     {% include "_components/atoms/image/image.twig" with {
         image: posterImage,

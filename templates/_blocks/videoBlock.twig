@@ -6,7 +6,7 @@
 		<div class="container">
 			{% include '_components/molecules/media/media.twig' with {
 				imageOrVideo: 'video',
-				video: video.url,
+				video: craft.embeddedAssets.get(video).url ?? video.url,
 				image: image,
 				videoAutoplay: block.videoAutoplay.value ?? 'pause',
 				videoDisplayMode: block.videoDisplayMode.value ?? 'inline',

@@ -4,7 +4,7 @@
 	{% include '_components/organisms/textMedia/textMedia.twig' with {
 		text: block.content,
 		image: block.image.one(),
-		video: video ? video.url : '',
+		video: craft.embeddedAssets.get(video).url ?? video.url ?? '',
 		imageOrVideo: block.imageOrVideo.value ?? 'image',
 		videoAutoplay: block.videoAutoplay.value ?? 'pause',
 		videoDisplayMode: block.videoDisplayMode.value ?? 'inline',

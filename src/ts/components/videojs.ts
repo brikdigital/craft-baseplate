@@ -13,6 +13,11 @@ function getObserver() {
 				}
 
 				visible.set(video, entry.isIntersecting);
+
+				if (entry.isIntersecting && video.dataset.src && !video.hasAttribute('src')) {
+					video.setAttribute('src', video.dataset.src);
+					continue;
+				}
 				if (entry.isIntersecting) {
 					if (video.paused && !pausedByUser.has(video)) video.play().catch(() => {});
 				} else if (!video.paused) {
@@ -30,11 +35,23 @@ export default async function () {
 	await import('@videojs/html/video/player');
 	await import('@videojs/html/ui/poster');
 	await import('@videojs/html/ui/play-button');
+	if (document.querySelector('youtube-video')) await import('@videojs/html/media/youtube-video');
+	if (document.querySelector('vimeo-video')) await import('@videojs/html/media/vimeo-video');
 
-	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		for (const video of document.querySelectorAll<HTMLElement>('video-player [data-autoplay]')) {
+			video.removeAttribute('autoplay');
+			video.removeAttribute('muted');
+			(video as HTMLMediaElement).muted = false;
+			if (video.dataset.src && !video.hasAttribute('src')) {
+				video.setAttribute('src', video.dataset.src);
+			}
+		}
+		return;
+	}
 
 	for (const video of document.querySelectorAll<HTMLVideoElement>(
-		'video-player video[data-autoplay]',
+		'video-player :is(video, youtube-video, vimeo-video)[data-autoplay]',
 	)) {
 		if (video.dataset.autoplayInit) continue;
 		video.dataset.autoplayInit = 'true';

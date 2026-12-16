@@ -8,6 +8,7 @@ settings:
   allowSubfolders: false
   allowUploads: true
   allowedKinds:
+    - json
     - video
   branchLimit: null
   defaultPlacement: end
@@ -32,6 +33,8 @@ settings:
   targetSiteId: null
   validateRelatedElements: false
   viewMode: list
+tip: null
 translationKeyFormat: null
 translationMethod: none
 type: craft\fields\Assets
+warning: null

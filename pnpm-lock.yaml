@@ -195,6 +195,12 @@ importers:
         version: 4.0.0
       '@videojs/html':
         specifier: 10.9.0
+        version: 10.9.0(@videojs/vimeo-video@10.9.0)(@videojs/youtube-video@10.9.0)
+      '@videojs/vimeo-video':
+        specifier: 10.9.0
+        version: 10.9.0
+      '@videojs/youtube-video':
+        specifier: 10.9.0
         version: 10.9.0
       alpinejs:
         specifier: ^3.17.6
@@ -1318,6 +1324,15 @@ packages:
 
   '@videojs/utils@10.9.0':
     resolution: {integrity: sha512-CCUrNEh6/6vcJetKwn2cUVxzmJwZXaBxCSJHqvPpwtqoJFopky8II9jgbv7l1UuyLH+JE8jcXmv+FrgFuf2WNg==}
+
+  '@videojs/vimeo-video@10.9.0':
+    resolution: {integrity: sha512-NvDLM6jD1d+SDnZqG2KHeFsaneJIWdS93xFt9iuZ8JteWSy1HWfK4YTNtJQWEEbCYD1YxAS3HWuVkU1qLZiM1Q==}
+
+  '@videojs/youtube-video@10.9.0':
+    resolution: {integrity: sha512-DwH2AoO8zenlbK0z/iSAitKZqazItYCl3XfqTMzJh9RQgwMn6mjnuoEMZPLl70KnJqMsKNFM0ukPddRjLPmcLg==}
+
+  '@vimeo/player@2.30.3':
+    resolution: {integrity: sha512-3skwNetfstLG/KvbfrwhUDms3Cd68LfqbN2DNYijcMV+oPGf5GzekVBxNCrxbeLXyVZMNZCXWV0DQQAwcQJ/iA==}
 
   '@vitejs/devtools-kit@0.7.6':
     resolution: {integrity: sha512-VtnTo296ypQyksFcPgrUyDDxh/SuAa/18uWEitbODcJIu5eilMFQyaSzsLKgp0HQPsxo/Kfzbfl5gowNGfjwqQ==}
@@ -2853,6 +2868,9 @@ packages:
     cpu: [x64, arm64]
     os: [win32]
 
+  native-promise-only@0.8.1:
+    resolution: {integrity: sha512-zkVhZUA3y8mbz652WrL5x0fB0ehrBkulWT3TomAQ9iDtyXZvzKeEA6GPxAItBYeNYl5yngKRX612qHOhvMkDeg==}
+
   natural-compare@1.4.0:
     resolution: {integrity: sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==}
 
@@ -3842,6 +3860,10 @@ packages:
     resolution: {integrity: sha512-o8qghlI8NZHU1lLPrpi2+Uq7abh4GGPpYANlalzWxyWteJOCsr/P+oPBA49TOLu5FTZO4d3F9MnWJfiMo4BkmA==}
     engines: {node: '>=18'}
 
+  weakmap-polyfill@2.0.4:
+    resolution: {integrity: sha512-ZzxBf288iALJseijWelmECm/1x7ZwQn3sMYIkDr2VvZp7r6SEKuT8D0O9Wiq6L9Nl5mazrOMcmiZE/2NCenaxw==}
+    engines: {node: '>=8.10.0'}
+
   webdriver-bidi-protocol@1.0.1:
     resolution: {integrity: sha512-WXWs/aXF2a6Al1Z2/V/7Gp2oPZOAAmHjJOTmv4KCXRJ122IMj3tSSMc6a4q3K4QOmhQbse/Ahr+oTVJOU2dUiw==}
 
@@ -4830,7 +4852,7 @@ snapshots:
       '@lit/context': 1.1.6
       '@videojs/utils': 10.9.0
 
-  '@videojs/html@10.9.0':
+  '@videojs/html@10.9.0(@videojs/vimeo-video@10.9.0)(@videojs/youtube-video@10.9.0)':
     dependencies:
       '@videojs/core': 10.9.0(@videojs/element@10.9.0)
       '@videojs/element': 10.9.0
@@ -4839,6 +4861,9 @@ snapshots:
       '@videojs/spf': 10.9.0
       '@videojs/store': 10.9.0(@videojs/element@10.9.0)
       '@videojs/utils': 10.9.0
+    optionalDependencies:
+      '@videojs/vimeo-video': 10.9.0
+      '@videojs/youtube-video': 10.9.0
     transitivePeerDependencies:
       - react
 
@@ -4867,6 +4892,22 @@ snapshots:
       '@videojs/element': 10.9.0
 
   '@videojs/utils@10.9.0': {}
+
+  '@videojs/vimeo-video@10.9.0':
+    dependencies:
+      '@videojs/media': 10.9.0
+      '@videojs/utils': 10.9.0
+      '@vimeo/player': 2.30.3
+
+  '@videojs/youtube-video@10.9.0':
+    dependencies:
+      '@videojs/media': 10.9.0
+      '@videojs/utils': 10.9.0
+
+  '@vimeo/player@2.30.3':
+    dependencies:
+      native-promise-only: 0.8.1
+      weakmap-polyfill: 2.0.4
 
   '@vitejs/devtools-kit@0.7.6(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.2(@types/node@25.0.10)(jiti@2.7.0))':
     dependencies:
@@ -6409,6 +6450,8 @@ snapshots:
   napi-windows-process-start-time@0.1.0:
     optional: true
 
+  native-promise-only@0.8.1: {}
+
   natural-compare@1.4.0: {}
 
   node-abi@2.30.1:
@@ -7418,6 +7461,8 @@ snapshots:
   w3c-xmlserializer@5.0.0:
     dependencies:
       xml-name-validator: 5.0.0
+
+  weakmap-polyfill@2.0.4: {}
 
   webdriver-bidi-protocol@1.0.1: {}
 
