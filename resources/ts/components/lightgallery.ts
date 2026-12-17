@@ -3,6 +3,7 @@ import lgVideo from 'lightgallery/plugins/video';
 import 'lightgallery/css/lightgallery.css';
 import 'lightgallery/css/lg-video.css';
 import '@css/components/lightgallery.css';
+import { lightgalleryIcons } from '../utils/lightgalleryIcons';
 
 const isEmbed = (url: string) => /youtu\.?be|vimeo\./.test(url);
 
@@ -37,6 +38,7 @@ export default function lightgallery() {
 			dynamic: true,
 			dynamicEl: [item],
 			plugins: [lgVideo],
+			icons: lightgalleryIcons,
 			licenseKey: import.meta.env.VITE_LIGHTGALLERY_LICENSE_KEY || undefined,
 			autoplayFirstVideo: autoplay,
 			videoFacade: !autoplay,
