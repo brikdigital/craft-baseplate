@@ -1,8 +1,8 @@
-{# Phosphor icon, rendered by the Phosphor Icons plugin. `size` is small (16), medium (24) or large (32); `sizeClasses` overrides it. #}
 {% set icon = icon is defined and icon|length ? icon : false %}
 {% set weight = weight is defined and weight|length ? weight : 'regular' %}
 {% set size = size is defined and size|length ? size : 'medium' %}
 {% set iconClasses = iconClasses is defined and iconClasses|length ? iconClasses : '' %}
+{% set wrapperClasses = wrapperClasses|default('') %}
 
 {% if sizeClasses is not defined or not sizeClasses|length %}
 	{% switch size %}
@@ -16,5 +16,13 @@
 {% endif %}
 
 {% if icon %}
-	<span aria-hidden="true" class="inline-flex shrink-0 [&>svg]:size-full {{ sizeClasses }} {{ iconClasses }}">{{ craft.phosphorIcons.icon(icon, weight)|raw }}</span>
+	{% set iconHtml %}
+		<span aria-hidden="true" class="inline-flex shrink-0 [&>svg]:size-full {{ sizeClasses }} {{ iconClasses }}">{{ craft.phosphorIcons.icon(icon, weight)|raw }}</span>
+	{% endset %}
+
+	{% if wrapperClasses %}
+		<span aria-hidden="true" class="grid shrink-0 place-items-center {{ wrapperClasses }}">{{ iconHtml }}</span>
+	{% else %}
+		{{ iconHtml }}
+	{% endif %}
 {% endif %}
