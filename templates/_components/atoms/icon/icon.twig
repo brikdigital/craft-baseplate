@@ -1,7 +1,7 @@
-{% set icon = icon is defined and icon|length ? icon : false %}
-{% set weight = weight is defined and weight|length ? weight : 'regular' %}
-{% set size = size is defined and size|length ? size : 'medium' %}
-{% set iconClasses = iconClasses is defined and iconClasses|length ? iconClasses : '' %}
+{% set icon = icon|default(false) %}
+{% set weight = weight|default('regular') %}
+{% set size = size|default('medium') %}
+{% set iconClasses = iconClasses|default('') %}
 {% set wrapperClasses = wrapperClasses|default('') %}
 
 {% if sizeClasses is not defined or not sizeClasses|length %}
