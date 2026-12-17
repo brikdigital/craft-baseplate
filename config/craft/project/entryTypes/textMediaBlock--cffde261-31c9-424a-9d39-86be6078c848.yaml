@@ -30,7 +30,6 @@ fieldLayouts:
             instructions: null
             instructionsPosition: before
             label: null
-            oldFieldUid: null
             required: false
             tip: null
             type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
@@ -53,7 +52,6 @@ fieldLayouts:
             instructions: null
             instructionsPosition: before
             label: null
-            oldFieldUid: null
             required: false
             tip: null
             type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
@@ -70,7 +68,6 @@ fieldLayouts:
             instructions: null
             instructionsPosition: before
             label: null
-            oldFieldUid: null
             required: true
             tip: null
             type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
@@ -80,14 +77,28 @@ fieldLayouts:
             width: 100
           - dateAdded: '2025-07-18T15:11:42+00:00'
             editCondition: null
-            elementCondition: null
+            elementCondition:
+              class: CraftCms\Cms\Entry\Conditions\EntryCondition
+              conditionRules:
+                operator: and
+                rules:
+                  - class: CraftCms\Cms\Field\Conditions\OptionsFieldConditionRule
+                    fieldUid: 211fb832-8904-48ff-8b5f-9367c82f1692 # Image or Video
+                    layoutElementUid: 7d2b2d35-4fa5-4999-828d-4355b1bb742f
+                    operator: in
+                    uid: 9872b424-fa4d-443b-8a5d-114d6552b414
+                    values:
+                      - video
+              elementType: CraftCms\Cms\Entry\Elements\Entry
+              fieldContext: global
+              forQuery: false
             elementEditCondition: null
             fieldUid: 18915ee7-c649-4733-ab93-d96d10d1b46a # Video
             handle: null
             instructions: null
             instructionsPosition: before
             label: null
-            oldFieldUid: null
+            oldFieldUid: 18915ee7-c649-4733-ab93-d96d10d1b46a # Video
             required: true
             tip: null
             type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
@@ -97,14 +108,28 @@ fieldLayouts:
             width: 100
           - dateAdded: '2026-11-24T08:25:55+00:00'
             editCondition: null
-            elementCondition: null
+            elementCondition:
+              class: CraftCms\Cms\Entry\Conditions\EntryCondition
+              conditionRules:
+                operator: and
+                rules:
+                  - class: CraftCms\Cms\Field\Conditions\OptionsFieldConditionRule
+                    fieldUid: 211fb832-8904-48ff-8b5f-9367c82f1692 # Image or Video
+                    layoutElementUid: 7d2b2d35-4fa5-4999-828d-4355b1bb742f
+                    operator: in
+                    uid: 8d453d7d-5fa8-4cd8-8b51-65fed8060e33
+                    values:
+                      - video
+              elementType: CraftCms\Cms\Entry\Elements\Entry
+              fieldContext: global
+              forQuery: false
             elementEditCondition: null
             fieldUid: d2c59b5c-3a54-4fc5-9729-41ac810b56ad # Video Autoplay
             handle: null
             instructions: null
             instructionsPosition: before
             label: null
-            oldFieldUid: null
+            oldFieldUid: d2c59b5c-3a54-4fc5-9729-41ac810b56ad # Video Autoplay
             required: false
             tip: null
             type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
@@ -114,14 +139,28 @@ fieldLayouts:
             width: 25
           - dateAdded: '2026-11-24T08:25:55+00:00'
             editCondition: null
-            elementCondition: null
+            elementCondition:
+              class: CraftCms\Cms\Entry\Conditions\EntryCondition
+              conditionRules:
+                operator: and
+                rules:
+                  - class: CraftCms\Cms\Field\Conditions\OptionsFieldConditionRule
+                    fieldUid: 211fb832-8904-48ff-8b5f-9367c82f1692 # Image or Video
+                    layoutElementUid: 7d2b2d35-4fa5-4999-828d-4355b1bb742f
+                    operator: in
+                    uid: 1283827c-b9d9-466a-baf4-c18952068039
+                    values:
+                      - video
+              elementType: CraftCms\Cms\Entry\Elements\Entry
+              fieldContext: global
+              forQuery: false
             elementEditCondition: null
             fieldUid: a03b8510-679c-4ffc-b32a-aa2df2b4d396 # Video Display Mode
             handle: null
             instructions: null
             instructionsPosition: before
             label: null
-            oldFieldUid: null
+            oldFieldUid: a03b8510-679c-4ffc-b32a-aa2df2b4d396 # Video Display Mode
             required: false
             tip: null
             type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
@@ -138,7 +177,6 @@ fieldLayouts:
             instructions: null
             instructionsPosition: before
             label: null
-            oldFieldUid: null
             required: false
             tip: null
             type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
@@ -155,7 +193,6 @@ fieldLayouts:
             instructions: null
             instructionsPosition: before
             label: null
-            oldFieldUid: null
             required: false
             tip: null
             type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
@@ -179,7 +216,6 @@ fieldLayouts:
             instructions: null
             instructionsPosition: before
             label: null
-            oldFieldUid: null
             required: false
             tip: null
             type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField

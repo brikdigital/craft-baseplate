@@ -10,6 +10,10 @@
 		"craftcms/cms": "^6.0.0-beta.4",
 		"laravel/framework": "^13.17",
 		"laravel/tinker": "^3.0",
+		"spacecatninja/imager-x": "^7.0.0-beta.3",
+		"spacecatninja/imager-x-gumlet-transformer": "^2.0.0-beta.1",
+		"spacecatninja/imager-x-power-pack": "^2.0.0-beta.1",
+		"spacecatninja/imager-x-video-adapter": "^2.0.0-beta.1",
 		"symfony/http-client": "^8.1",
 		"symfony/postmark-mailer": "^8.1"
 	},

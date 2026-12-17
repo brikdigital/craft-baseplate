@@ -29,6 +29,7 @@ lefthook-local.yml
 /public/hot
 /public/storage
 /public/vendor
+/public/imager
 /storage/*.key
 /storage/pail
 _ide_helper.php

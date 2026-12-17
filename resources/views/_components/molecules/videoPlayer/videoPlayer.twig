@@ -6,6 +6,7 @@
 {% set embedTag = isYoutube ? 'youtube-video' : (isVimeo ? 'vimeo-video' : null) %}
 
 {% set autoPlay = type == 'inlineAutoplay' %}
+{% set posterAlt = posterImage is not string and posterImage ? (posterImage.alt ?? '') : '' %}
 
 {% set wrapperClasses = wrapperClasses|default('') %}
 {% set positionClasses = type in ['inline', 'inlineAutoplay'] ? 'right-16 bottom-16 md:right-24 md:bottom-24' : 'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform' %}
@@ -48,6 +49,7 @@
 
     {% include "_components/atoms/image/image.twig" with {
         image: posterImage,
+        alt: posterAlt,
         transform: transform,
         imageClasses: '',
         wrapperClasses: ''

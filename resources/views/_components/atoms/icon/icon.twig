@@ -17,7 +17,9 @@
 
 {% if icon %}
 	{% set iconHtml %}
-		<span aria-hidden="true" class="inline-flex shrink-0 [&>svg]:size-full {{ sizeClasses }} {{ iconClasses }}">{{ craft.phosphorIcons.icon(icon, weight)|raw }}</span>
+		{# NOTE(alyxia/craft_6): no wuhhh/craft-phosphor-icons yet #}
+{#		<span aria-hidden="true" class="inline-flex shrink-0 [&>svg]:size-full {{ sizeClasses }} {{ iconClasses }}">{{ craft.phosphorIcons.icon(icon, weight)|raw }}</span>#}
+		<span>&lt;icon&gt;</span>
 	{% endset %}
 
 	{% if wrapperClasses %}

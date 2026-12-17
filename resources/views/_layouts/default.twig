@@ -33,13 +33,17 @@
         <meta name='referrer' content='origin-when-cross-origin'>
         {# -- Favicons, webapp manifests, etc. -- #}
         {{ vite(['resources/ts/app.ts', 'resources/css/app.css']) }}
-{#            {{ craft.vite.inline("@webroot/dist/assets/favicons/webapp.html") }}#}
+{#        {{ craft.vite.inline("@webroot/dist/assets/favicons/webapp.html") }}#}
 
         {% include '_includes/fonts.twig' %}
-{#            {% include '_includes/scripts.twig' %}#}
+{#        {% include '_includes/scripts.twig' %}#}
     </head>
     <body class="overflow-x-hidden relative flex flex-col min-h-screen antialiased {{ bodyClasses }} {{ devMode ? 'debug-screens' : '' }}">
         {% include '_components/atoms/skipToContent/skipToContent.twig' %}
+
+        {# NOTE(alyxia/craft_6): no verbb/navigation yet #}
+{#        {% include '_components/organisms/header/header.twig' %}#}
+
         <main id="main" tabindex="-1" class="flex-[1_0_auto] focus:outline-none">
             {% block html %}
             {% endblock %}
@@ -48,6 +52,9 @@
                 <datastar-inspector />
             {% endif %}
         </main>
+
+        {# NOTE(alyxia/craft_6): no verbb/navigation yet #}
+{#        {% include '_components/organisms/footer/footer.twig' %}#}
 
         {% block offcanvas %}
         {% endblock %}

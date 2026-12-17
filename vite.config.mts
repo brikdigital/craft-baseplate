@@ -10,7 +10,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://vitejs.dev/config/
 export default defineConfig(({ command }) => ({
-	base: command === 'serve' ? '' : '/dist/',
+	base: command === 'serve' ? '' : '/build/',
 	publicDir: path.resolve(import.meta.dirname, 'src/public'),
 	resolve: {
 		alias: {
@@ -53,7 +53,7 @@ export default defineConfig(({ command }) => ({
 					// NOTE(alyxia/craft_6): Maybe we don't need Critical CSS at all...
 					critical({
 						criticalUrl: 'https://craft-baseplate.ddev.site',
-						criticalBase: './public_html/dist/critical/',
+						criticalBase: './public/build/critical/',
 						criticalPages: [{ uri: '/', template: 'index' }],
 						criticalConfig: {},
 					}),

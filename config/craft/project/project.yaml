@@ -1,4 +1,4 @@
-dateModified: 1797498555
+dateModified: 1797505902
 elementSources:
   CraftCms\Cms\Entry\Elements\Entry:
     - defaultSort:
@@ -236,6 +236,23 @@ plugins:
     edition: standard
     enabled: true
     schemaVersion: 6.0.0.0
+  imager-x:
+    edition: pro
+    enabled: true
+    licenseKey: UF3UHF6YE70CGTZYR7GA8ZPW
+    schemaVersion: 4.0.0
+  imager-x-gumlet-transformer:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
+  imager-x-power-pack:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
+  imager-x-video-adapter:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
 system:
   edition: solo
   name: Baseplate
