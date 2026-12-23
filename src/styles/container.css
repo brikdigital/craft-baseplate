@@ -1,6 +1,6 @@
 @layer components {
 	:root {
-		--container-width: 150rem;
+		--container-width: calc(90rem - (var(--gutter) * 2));
 		--container-padding: 1.25rem;
 		--gutter: 1.25rem;
 		--scrollbar: calc(100vw - 100%);
