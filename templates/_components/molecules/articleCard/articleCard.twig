@@ -20,7 +20,7 @@
 				image: image,
 				transform: 'aspect-4/3',
 				alt: image.alt ?? '',
-				imageClasses: 'block aspect-4/3 object-cover transition duration-300 ease-in-out group-hover:scale-105',
+				imageClasses: 'block aspect-4/3 object-cover group-zoom',
 			} only %}
 			{% if category %}
 				{% include '_components/atoms/badge/badge.twig' with { text: category.title, theme: 'secondary', size: 'small', badgeClasses: 'absolute bottom-16 left-16' } only %}

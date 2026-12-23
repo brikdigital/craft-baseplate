@@ -116,3 +116,14 @@
 		}
 	}
 }
+
+/* Image zoom, on hover of the surrounding .group */
+@utility group-zoom {
+	transition-property: transform, translate, scale, rotate;
+	transition-duration: 500ms;
+	transition-timing-function: var(--default-transition-timing-function);
+
+	:where(.group):hover & {
+		scale: 1.05;
+	}
+}
