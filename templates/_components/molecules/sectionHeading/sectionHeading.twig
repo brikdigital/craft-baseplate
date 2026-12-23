@@ -1,11 +1,13 @@
 {% set content = content|default('') %}
 {% set buttons = buttons|default([]) %}
 {% set wrapperClasses = wrapperClasses|default('') %}
+{% set layout = layout|default('split') %}
+{% set isSplit = layout == 'split' %}
 
 {% if content or buttons|length %}
-	<div class="container flex flex-col gap-24 lg:flex-row lg:items-end lg:justify-between {{ wrapperClasses }}">
+	<div class="flex flex-col gap-24 lg:gap-32 {{ isSplit ? 'container lg:flex-row lg:items-end lg:justify-between' : '' }} {{ wrapperClasses }}">
 		{% if content %}
-			<div class="min-w-0 lg:max-w-2/3">
+			<div class="{{ isSplit ? 'lg:max-w-2/3' : '' }}">
 				{% if content is iterable %}
 					{% include '_blocks/chunksHandler.twig' with { editorContent: content } only %}
 				{% else %}
@@ -15,7 +17,7 @@
 		{% endif %}
 
 		{% if buttons|length %}
-			{% include '_components/molecules/buttonGroup/buttonGroup.twig' with { buttons: buttons, wrapperClasses: 'hidden justify-end lg:flex' } only %}
+			{% include '_components/molecules/buttonGroup/buttonGroup.twig' with { buttons: buttons, wrapperClasses: isSplit ? 'hidden justify-end lg:flex' : '' } only %}
 		{% endif %}
 	</div>
 {% endif %}
