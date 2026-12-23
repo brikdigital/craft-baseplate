@@ -41,6 +41,7 @@
 	background: currentColor;
 	mask: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22%3E%3Cpath d=%22M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z%22/%3E%3C/svg%3E')
 		center / contain no-repeat;
+	forced-color-adjust: none;
 }
 
 .lg-outer .lg-video-play-icon > * {
