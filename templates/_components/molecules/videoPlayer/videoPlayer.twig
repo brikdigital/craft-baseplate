@@ -17,10 +17,10 @@
   {# An embed (YouTube, Vimeo) has no intrinsic size and sits in a size container, so the player needs its own ratio #}
   {% set embedRatio = embedTag ? ('aspect-' not in wrapperClasses ? 'aspect-video ' : '') ~ 'w-full' : '' %}
   <video-player class="relative block group {{ embedRatio }} {{wrapperClasses}}" {% if posterUrl %}poster="{{ posterUrl }}"{% endif %}>
-    <media-container class="relative block size-full {{ embedTag ? 'overflow-hidden [container-type:size]' }}">
+    <media-container tabindex="-1" class="relative block size-full cursor-pointer outline-none {{ embedTag ? 'overflow-hidden [container-type:size]' }}">
       {% if embedTag %}
         {% set embedSrc = isYoutube ? video|replace({ 'youtube.com': 'youtube-nocookie.com', 'youtu.be/': 'www.youtube-nocookie.com/embed/' }) : video %}
-        <{{ embedTag }} class="absolute top-1/2 left-1/2 block h-[max(100cqh,56.25cqw)] w-[max(100cqw,177.78cqh)] -translate-1/2" {{ autoPlay ? 'data-src' : 'src' }}="{{ embedSrc }}" {{ autoPlay ? 'autoplay data-autoplay muted loop' }} playsinline></{{ embedTag }}>
+        <{{ embedTag }} class="pointer-events-none absolute top-1/2 left-1/2 block h-[max(100cqh,56.25cqw)] w-[max(100cqw,177.78cqh)] -translate-1/2" {{ autoPlay ? 'data-src' : 'src' }}="{{ embedSrc }}" {{ autoPlay ? 'autoplay data-autoplay muted loop' }} playsinline></{{ embedTag }}>
       {% else %}
         <video class="size-full object-cover" src="{{ video }}" {{ autoPlay ? 'data-autoplay muted loop preload="metadata"' : 'preload="metadata"' }} playsinline></video>
       {% endif %}
