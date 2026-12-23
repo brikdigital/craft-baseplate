@@ -16,7 +16,7 @@
         x-transition:leave="transform transition ease-in-out duration-300"
         x-transition:leave-start="translate-x-0"
         x-transition:leave-end="{{ positionTransition }}"
-        class="fixed top-0 {{ positionCssClass }} {{ width }} flex flex-col min-h-svh h-full overflow-hidden overflow-x-hidden z-[1200] bg-purple-dark"
+        class="fixed top-0 {{ positionCssClass }} {{ width }} flex flex-col min-h-svh h-full overflow-hidden overflow-x-hidden z-1200 bg-purple-dark"
     >
         {% block content %}
         {% endblock %}
@@ -25,7 +25,7 @@
         x-transition.opacity
         x-show="isOpen"
         x-cloak
-        class="duration-300 fixed top-0 {{ positionCssClass }} h-screen w-screen overflow-hidden z-[1199] bg-black/60"
+        class="duration-300 fixed top-0 {{ positionCssClass }} h-screen w-screen overflow-hidden z-1199 bg-black/60"
         x-data
         @click="close()"
     ></div>
