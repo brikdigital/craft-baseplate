@@ -24,9 +24,9 @@
 	padding-inline: var(--container-padding);
 }
 
-@utility container-half {
+@utility container-narrow {
 	width: 100%;
-	max-width: calc(calc(var(--container-width) + (var(--container-padding) * 2)) / 2);
+	max-width: calc(50rem + (var(--container-padding) * 2));
 	margin-inline: auto;
 	padding-inline: var(--container-padding);
 }
